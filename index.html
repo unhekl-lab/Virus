@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TES VIRUS REZA 100%</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .jasteb-text {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #ff00ff;
+            text-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff, 0 0 80px #ff00ff;
+            animation: blink 0.8s infinite alternate;
+            letter-spacing: 4px;
+            margin-bottom: 40px;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; text-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff; }
+            100% { opacity: 0.5; text-shadow: 0 0 40px #ff00ff, 0 0 80px #ff00ff, 0 0 120px #ff00ff; }
+        }
+
+        .btn-lanjutkan {
+            background: linear-gradient(45deg, #ff00ff, #ff6600);
+            border: none;
+            padding: 18px 60px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.6);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .btn-lanjutkan:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px rgba(255, 0, 255, 0.9);
+        }
+
+        .virus-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 9999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .virus-overlay.active {
+            display: flex;
+        }
+
+        #virusVideo {
+            width: 100%;
+            max-width: 800px;
+            max-height: 60vh;
+            margin: 20px auto;
+            border: 3px solid #ff00ff;
+            box-shadow: 0 0 50px rgba(255, 0, 255, 0.5);
+            background: #000;
+        }
+
+        .spam-text {
+            color: #ff00ff;
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 0 0 20px #ff00ff;
+            animation: spamAnim 0.1s infinite;
+            margin: 10px 0;
+            white-space: nowrap;
+        }
+
+        @keyframes spamAnim {
+            0% { color: #ff00ff; transform: scale(1); }
+            50% { color: #ff6600; transform: scale(1.1); }
+            100% { color: #ff00ff; transform: scale(1); }
+        }
+
+        .log-container {
+            width: 100%;
+            max-width: 900px;
+            background: #0a0a0a;
+            border: 2px solid #ff00ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .log-scroll {
+            height: 100%;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+            padding-right: 10px;
+        }
+
+        .log-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .log-scroll::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        .log-scroll::-webkit-scrollbar-thumb {
+            background: #ff00ff;
+            border-radius: 10px;
+        }
+
+        .log-entry {
+            padding: 3px 0;
+            border-bottom: 1px solid rgba(255, 0, 255, 0.1);
+            animation: logFade 0.3s;
+        }
+
+        @keyframes logFade {
+            0% { opacity: 0; transform: translateX(-20px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        .timer {
+            color: #ff0000;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 0 0 30px #ff0000;
+            margin: 20px 0;
+            animation: timerBlink 1s infinite;
+        }
+
+        @keyframes timerBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .warning {
+            color: #ff6600;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-shadow: 0 0 20px #ff6600;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .jasteb-text {
+                font-size: 2.2rem;
+            }
+            .btn-lanjutkan {
+                font-size: 1.5rem;
+                padding: 14px 40px;
+            }
+            .spam-text {
+                font-size: 1.2rem;
+            }
+            .timer {
+                font-size: 1.8rem;
+            }
+            .warning {
+                font-size: 1.2rem;
+            }
+        }
+
+        .log-entry .highlight {
+            color: #ff00ff;
+        }
+        .log-entry .danger {
+            color: #ff0000;
+        }
+        .log-entry .success {
+            color: #00ff00;
+        }
+
+        /* Volume indicator */
+        .volume-indicator {
+            color: #00ff00;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            text-shadow: 0 0 10px #00ff00;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="mainContainer">
+    <div class="jasteb-text">TES VIRUS 100% BY REZA</div>
+    <button class="btn-lanjutkan" id="lanjutkanBtn">LANJUTKAN</button>
+</div>
+
+<!-- Overlay Virus -->
+<div class="virus-overlay" id="virusOverlay">
+    <div class="warning">⚠️ VIRUS BY REZA ⚠️</div>
+    
+    <div id="spamContainer" style="width: 100%; max-width: 900px; overflow: hidden; height: 60px;">
+        <div class="spam-text" id="spamText">VIRUS BY NAFAZX VIRUS BY NAFAZX VIRUS BY NAFAZX</div>
+    </div>
+
+    <video id="virusVideo" controls autoplay loop>
+        <source src="https://videotourl.com/videos/1781435615765-d495d873-552e-4200-949c-5c56cd0445d3.mp4" type="video/mp4">
+        Browser Anda tidak mendukung video.
+    </video>
+
+    <div class="volume-indicator" id="volumeIndicator">🔊 SUARA AKTIF</div>
+
+    <div class="timer" id="timerDisplay">⏳ 05:00</div>
+    <div style="color: #ff6600; font-size: 1.2rem; margin-bottom: 10px;">HP ANDA AKAN DI RESET DALAM WAKTU 5 MENIT!</div>
+
+    <div class="log-container">
+        <div class="log-scroll" id="logScroll"></div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const mainContainer = document.getElementById('mainContainer');
+        const lanjutkanBtn = document.getElementById('lanjutkanBtn');
+        const virusOverlay = document.getElementById('virusOverlay');
+        const logScroll = document.getElementById('logScroll');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const spamText = document.getElementById('spamText');
+        const video = document.getElementById('virusVideo');
+        const volumeIndicator = document.getElementById('volumeIndicator');
+
+        let timerInterval = null;
+        let logInterval = null;
+        let spamInterval = null;
+        let countdown = 300;
+        let isVirusActive = false;
+
+        // Data log
+        const logMessages = [
+            { text: '[INFO] Mengakses data kontak...', type: 'highlight' },
+            { text: '[WARNING] Mendeteksi file sensitif...', type: 'danger' },
+            { text: '[SUCCESS] Mengambil SMS & Log panggilan', type: 'success' },
+            { text: '[INFO] Mengakses galeri foto...', type: 'highlight' },
+            { text: '[WARNING] Enkripsi data pengguna...', type: 'danger' },
+            { text: '[SUCCESS] Mengambil riwayat browser', type: 'success' },
+            { text: '[INFO] Mengakses lokasi GPS...', type: 'highlight' },
+            { text: '[WARNING] Mencuri token session...', type: 'danger' },
+            { text: '[SUCCESS] Mengambil daftar aplikasi', type: 'success' },
+            { text: '[INFO] Mengambil data clipboard...', type: 'highlight' },
+            { text: '[WARNING] Membaca file sistem...', type: 'danger' },
+            { text: '[SUCCESS] Mengambil data kamera', type: 'success' },
+            { text: '[INFO] Mengakses mikrofon...', type: 'highlight' },
+            { text: '[WARNING] Menyalin data ke server...', type: 'danger' },
+            { text: '[SUCCESS] Mengambil riwayat panggilan', type: 'success' },
+            { text: '[INFO] Mengambil pesan WhatsApp...', type: 'highlight' },
+            { text: '[WARNING] Enkripsi file penting...', type: 'danger' },
+            { text: '[SUCCESS] Mengambil data akun', type: 'success' },
+            { text: '[INFO] Mengambil riwayat pencarian', type: 'highlight' },
+            { text: '[WARNING] Mengakses data bank...', type: 'danger' },
+            { text: '[SUCCESS] Mengambil screenshot...', type: 'success' },
+            { text: '[INFO] Mengambil data sensor...', type: 'highlight' },
+            { text: '[WARNING] Menjalankan script...', type: 'danger' },
+            { text: '[SUCCESS] Mengambil data jaringan', type: 'success' },
+            { text: '[INFO] Mengambil data bluetooth...', type: 'highlight' },
+        ];
+
+        // Fungsi fullscreen
+        function goFullscreen() {
+            const elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen();
+            } else if (elem.webkitRequestFullscreen) {
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) {
+                elem.msRequestFullscreen();
+            }
+        }
+
+        // Fungsi untuk memutar video dengan suara otomatis
+        async function playVideoWithSound() {
+            try {
+                // Reset video
+                video.currentTime = 0;
+                video.muted = false;
+                video.volume = 1.0;
+                
+                // Coba play dengan suara
+                await video.play();
+                console.log('✅ Video berjalan dengan suara otomatis');
+                volumeIndicator.textContent = '🔊 SUARA AKTIF';
+                volumeIndicator.style.color = '#00ff00';
+                
+                // Pastikan volume tetap maksimal
+                video.volume = 1.0;
+                
+                // Update indicator jika volume berubah
+                video.addEventListener('volumechange', function() {
+                    if (video.muted) {
+                        video.muted = false;
+                        video.volume = 1.0;
+                    }
+                    if (video.volume < 1.0) {
+                        video.volume = 1.0;
+                    }
+                });
+                
+                return true;
+            } catch (e) {
+                console.log('⏳ Autoplay dengan suara diblokir, mencoba dengan interaksi user...', e);
+                volumeIndicator.textContent = '🔇 KLIK UNTUK AKTIFKAN SUARA';
+                volumeIndicator.style.color = '#ff6600';
+                
+                // Tunggu user klik untuk mengaktifkan suara
+                return new Promise((resolve) => {
+                    const clickHandler = async function() {
+                        try {
+                            video.muted = false;
+                            video.volume = 1.0;
+                            await video.play();
+                            volumeIndicator.textContent = '🔊 SUARA AKTIF';
+                            volumeIndicator.style.color = '#00ff00';
+                            console.log('✅ Video berjalan dengan suara setelah klik');
+                            document.removeEventListener('click', clickHandler);
+                            resolve(true);
+                        } catch (err) {
+                            console.log('❌ Gagal memutar video:', err);
+                            resolve(false);
+                        }
+                    };
+                    
+                    document.addEventListener('click', clickHandler);
+                    
+                    // Timeout jika user tidak klik dalam 5 detik
+                    setTimeout(() => {
+                        document.removeEventListener('click', clickHandler);
+                        resolve(false);
+                    }, 5000);
+                });
+            }
+        }
+
+        // Fungsi untuk memulai virus
+        async function startVirus() {
+            if (isVirusActive) return;
+            isVirusActive = true;
+
+            // Aktifkan overlay
+            virusOverlay.classList.add('active');
+            
+            // Fullscreen
+            goFullscreen();
+
+            // Mulai video dengan suara
+            await playVideoWithSound();
+
+            // Spam teks
+            let spamPos = 0;
+            spamInterval = setInterval(() => {
+                spamPos = (spamPos + 1) % 50;
+                let text = 'VIRUS BY NAFAZX '.repeat(20);
+                spamText.textContent = text.substring(spamPos, spamPos + 50);
+                spamText.style.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+            }, 50);
+
+            // Log super cepat
+            let logIndex = 0;
+            logInterval = setInterval(() => {
+                const msg = logMessages[logIndex % logMessages.length];
+                const entry = document.createElement('div');
+                entry.className = 'log-entry';
+                entry.innerHTML = `<span class="${msg.type}">${msg.text}</span>`;
+                logScroll.appendChild(entry);
+                logScroll.scrollTop = logScroll.scrollHeight;
+                logIndex++;
+                
+                if (logScroll.children.length > 500) {
+                    logScroll.removeChild(logScroll.children[0]);
+                }
+            }, 30);
+
+            // Timer countdown
+            countdown = 300;
+            timerInterval = setInterval(() => {
+                countdown--;
+                const minutes = Math.floor(countdown / 60);
+                const seconds = countdown % 60;
+                timerDisplay.textContent = `⏳ ${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                
+                if (countdown <= 0) {
+                    clearInterval(timerInterval);
+                    timerDisplay.textContent = '💀 RESET! 💀';
+                    timerDisplay.style.color = '#ff0000';
+                    timerDisplay.style.animation = 'none';
+                    
+                    const resetEntry = document.createElement('div');
+                    resetEntry.className = 'log-entry';
+                    resetEntry.innerHTML = '<span class="danger">[SYSTEM] RESET HP DIMULAI...!!!</span>';
+                    logScroll.appendChild(resetEntry);
+                    logScroll.scrollTop = logScroll.scrollHeight;
+                }
+            }, 1000);
+
+            // Log awal
+            for (let i = 0; i < 20; i++) {
+                const msg = logMessages[i % logMessages.length];
+                const entry = document.createElement('div');
+                entry.className = 'log-entry';
+                entry.innerHTML = `<span class="${msg.type}">${msg.text}</span>`;
+                logScroll.appendChild(entry);
+            }
+        }
+
+        // Event listener tombol LANJUTKAN
+        lanjutkanBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            startVirus();
+        });
+
+        // Cegah keluar fullscreen
+        document.addEventListener('fullscreenchange', function() {
+            if (isVirusActive && !document.fullscreenElement) {
+                goFullscreen();
+            }
+        });
+
+        // Cegah klik kanan
+        document.addEventListener('contextmenu', function(e) {
+            if (isVirusActive) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // Cegah shortcut
+        document.addEventListener('keydown', function(e) {
+            if (isVirusActive) {
+                if (e.key === 'Escape' || e.key === 'F11' || (e.ctrlKey && e.key === 'w') || (e.ctrlKey && e.key === 'r')) {
+                    e.preventDefault();
+                    return false;
+                }
+                if (e.altKey && e.key === 'F4') {
+                    e.preventDefault();
+                    return false;
+                }
+                // Cegah mute
+                if (e.key === 'm' || e.key === 'M') {
+                    e.preventDefault();
+                    return false;
+                }
+            }
+        });
+
+        // Pastikan video tidak mute
+        video.addEventListener('volumechange', function() {
+            if (isVirusActive) {
+                if (video.muted) {
+                    video.muted = false;
+                    volumeIndicator.textContent = '🔊 SUARA DIPAKSA AKTIF';
+                    volumeIndicator.style.color = '#ff0000';
+                }
+                if (video.volume < 0.8) {
+                    video.volume = 1.0;
+                }
+            }
+        });
+
+        // Jika video di-pause, play lagi
+        video.addEventListener('pause', function() {
+            if (isVirusActive) {
+                video.play().catch(() => {});
+            }
+        });
+
+        console.log('⚠️ INI HANYA SIMULASI VIRUS, TIDAK BERBAHAYA ⚠️');
+        console.log('🔊 Suara dari video akan aktif otomatis!');
+    })();
+</script>
+
+</body>
+</html>
